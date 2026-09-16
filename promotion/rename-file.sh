@@ -59,4 +59,4 @@ UPDATED_KEYRING=/tmp/updated
     ssh "$HOST" "ls -la $SRC" || echo "Src file missing \"$SRC\""
 
     echo "Would cp ${SRC} to ${DEST}..."
-    ssh "$HOST" "cd $ZONE; cp $SRC $DEST; cp ${SRC}.sha256 ${DEST}.sha256; cp ${SRC}.sig ${DEST}.sig;" || echo "Failed to cp file \"$SRC\""
+    ssh "$HOST" "cd $ZONE; cp $SRC $DEST; cp ${SRC}.sha256 ${DEST}.sha256; cp ${SRC}.sha512 ${DEST}.sha512; cp ${SRC}.sig ${DEST}.sig;" || echo "Failed to cp file \"$SRC\""

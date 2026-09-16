@@ -94,8 +94,9 @@ UPDATED_KEYRING=/tmp/updated
                 gpg --verify "$file".sig "$file" || fail "Outdated Public Keys. Signature Verification failed for \"$file\". Our keys have likely been rotated and we need to publish jakartaee-spec-committee.updated.pub"
             )
 
-            # Calculate the sha256 for convenience
+            # Calculate the sha256 and sha512 for convenience
             shasum -a 256 "$file" | tr ' ' '\t' | cut -f 1 > "$file.sha256" || fail "SHA-256 creation failed for \"$file\""
+            shasum -a 512 "$file" | tr ' ' '\t' | cut -f 1 > "$file.sha512" || fail "SHA-512 creation failed for \"$file\""
         done
     )
 
