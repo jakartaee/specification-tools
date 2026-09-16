@@ -132,6 +132,9 @@ cat <<HTML
     <div class="hash">$(cat $file.sha256)</div>
   </div>
   <div>
+    <div class="hash">$(cat $file.sha512)</div>
+  </div>
+  <div>
     <div class="signature"><pre>$(cat $file.sig)</pre>
     </div>
   </div>
