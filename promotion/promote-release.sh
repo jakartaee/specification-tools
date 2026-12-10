@@ -8,6 +8,9 @@ source "$(dirname $0)/keys.sh"
 
 ##[ Required Environment ]#######
 
+# Trim leading and trailing whitespace from each URL (one per line) before validating
+FILE_URLS="$(echo "$FILE_URLS" | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//')"
+
 require KEYRING
 require PASSPHRASE
 require SPEC_NAME "[a-z][a-z-]*[a-z]"
